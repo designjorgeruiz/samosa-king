@@ -1,0 +1,225 @@
+.intro {
+  position: relative;
+  height: 750svh;
+  background: #1c0407;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  color: #f4dfc8;
+  user-select: none;
+}
+.stage img { display: block; max-width: none; pointer-events: none; }
+
+/* ── Set ── */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(20, 2, 5, 0.62), rgba(20, 2, 5, 0.8)), url("../../public/intro/velvet.webp") center / auto 115%;
+}
+.glow { position: absolute; inset: -10%; opacity: 0; }
+.gold { background: radial-gradient(closest-side, rgba(226, 128, 24, 0.42), rgba(170, 62, 14, 0.18) 55%, transparent); }
+.red { background: radial-gradient(closest-side, rgba(214, 32, 26, 0.5), rgba(139, 30, 36, 0.24) 55%, transparent); }
+
+.curtain {
+  position: absolute;
+  top: -4%;
+  bottom: -4%;
+  width: 60vw;
+  z-index: 6;
+  background: url("../../public/intro/curtain.webp") left center / cover;
+  box-shadow: 0 0 70px 12px rgba(10, 0, 2, 0.75);
+  will-change: transform;
+}
+.curtainR { right: 0; transform: translateX(9.5vw); }
+/* Mirrored with a pseudo-element so the embroidered edge faces the opening */
+.curtainL { left: 0; background: none; transform: translateX(-9.5vw); }
+.curtainL::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: scaleX(-1);
+  background: url("../../public/intro/curtain.webp") left center / cover;
+}
+
+/* ── Props ── */
+.spice {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  z-index: 7;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.spice img { position: absolute; top: 0; translate: 0 -50%; }
+.powder {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120vmin;
+  z-index: 3;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+.powder img { width: 100%; }
+.samosa {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  width: min(66vh, 78vw);
+  z-index: 4;
+  opacity: 0;
+  filter: drop-shadow(0 30px 40px rgba(10, 0, 2, 0.6));
+}
+.samosa img { width: 100%; }
+.half { position: absolute; inset: 0; opacity: 0; transform-origin: 50% 100%; }
+.hand {
+  position: absolute;
+  right: 14vw;
+  top: 25%;
+  width: min(64vh, 46vw);
+  z-index: 5;
+  opacity: 0;
+}
+.hand > img { width: 100%; }
+.crown {
+  position: absolute;
+  left: 22.5%;
+  top: -13%;
+  width: 27%;
+  opacity: 0;
+  filter: drop-shadow(0 8px 10px rgba(10, 0, 2, 0.55));
+}
+.crown img { width: 100%; }
+
+/* ── Words ── */
+.title {
+  position: absolute;
+  inset: 70px 0 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4vh, 40px);
+  text-align: center;
+}
+.logo { width: min(36vh, 54vw); filter: drop-shadow(0 12px 30px rgba(10, 0, 2, 0.6)); }
+.title h1, .act h2 {
+  font-family: "Merchis", var(--font-playfair), serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+}
+.title h1 { font-size: clamp(27px, 4.6vw, 64px); text-shadow: 0 4px 24px rgba(20, 2, 5, 0.8); }
+
+.act { position: absolute; z-index: 8; opacity: 0; visibility: hidden; will-change: transform, opacity; }
+.act h2 { font-size: clamp(42px, 7.4vw, 118px); text-shadow: 0 6px 40px rgba(20, 2, 5, 0.65); }
+.act h2 span { display: block; }
+.act h2 span:last-child { color: #f0b06d; }
+.act p {
+  margin-top: 1.3em;
+  max-width: 30ch;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(18px, 1.75vw, 26px);
+  line-height: 1.45;
+  text-shadow: 0 2px 16px rgba(20, 2, 5, 0.9);
+  text-wrap: balance;
+}
+.home { left: 13vw; top: 27%; }
+.tulum { right: 13vw; top: 32%; text-align: right; }
+.tulum p { margin-left: auto; }
+.grind { left: 0; right: 0; top: 34%; text-align: center; }
+.grind p, .open p { margin-left: auto; margin-right: auto; }
+.open { left: 0; right: 0; bottom: 5%; text-align: center; }
+.open h2 { font-size: clamp(42px, 6vw, 92px); }
+.open p { margin-top: 0.6em; max-width: 46ch; }
+.king { left: 14vw; top: 34%; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.ghost {
+  padding: 13px 30px;
+  border: 1.5px solid rgba(240, 176, 109, 0.7);
+  border-radius: 50px;
+  color: #f0b06d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.ghost:hover { background: rgba(240, 176, 109, 0.14); }
+
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  z-index: 8;
+  text-align: center;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  text-shadow: 0 2px 10px rgba(20, 2, 5, 0.9);
+}
+.hint span {
+  display: block;
+  width: 1px;
+  height: 34px;
+  margin: 10px auto 0;
+  background: #f0b06d;
+  transform-origin: top;
+  animation: pull 2.2s ease-in-out infinite;
+}
+@keyframes pull { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+.skip {
+  position: absolute;
+  right: 9vw;
+  bottom: 28px;
+  z-index: 10;
+  padding: 10px 0;
+  color: #f4dfc8;
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-color: rgba(240, 176, 109, 0.6);
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+.intro button:focus-visible { outline: 2px solid #f0b06d; outline-offset: 4px; }
+
+@media (max-width: 767px) {
+  .act { left: 9vw; right: 9vw; }
+  .home { top: 24%; }
+  .tulum { top: 30%; }
+  .act h2 { font-size: clamp(36px, 11.6vw, 60px); }
+  .samosa { top: 40%; }
+  .open { bottom: 11%; }
+  .hand { width: 74vw; right: 9vw; top: 25%; }
+  .king { left: 12vw; right: 16vw; top: auto; bottom: 9%; }
+  .actions { margin-top: 22px; }
+  .hint { bottom: 64px; }
+  .skip { right: 0; left: 0; bottom: 14px; margin: auto; width: max-content; }
+  .hint span { height: 22px; }
+}
+
+/* ── Reduced motion: same story, told as a still page ── */
+@media (prefers-reduced-motion: reduce) {
+  .intro, .stage { height: auto; }
+  .stage { position: relative; padding: 0 0 80px; }
+  .curtain { width: 9vw; transform: none; }
+  .title { position: relative; inset: auto; min-height: 100svh; padding-top: 70px; }
+  .act { position: relative; inset: auto; opacity: 1; visibility: visible; max-width: 620px; margin: 0 auto; padding: 56px 24px; text-align: center; }
+  .act p { margin-left: auto; margin-right: auto; }
+  .actions { justify-content: center; }
+  .powder, .samosa, .hand, .spice, .hint { display: none; }
+  .skip { display: none; }
+}

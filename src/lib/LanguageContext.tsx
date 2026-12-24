@@ -38,7 +38,7 @@ const translations = {
     stats: [
       { n: "6",    label: { es: "Sabores",       en: "Flavors"    }, sub: { es: "Cada uno único",   en: "Each one unique"   } },
       { n: "100%", label: { es: "Fresco diario",  en: "Fresh daily" }, sub: { es: "Sin congelados",   en: "Never frozen"      } },
-      { n: "2020", label: { es: "Fundación",      en: "Founded"    }, sub: { es: "Guadalajara, Mx",  en: "Guadalajara, Mx"   } },
+      { n: "2020", label: { es: "Fundación",      en: "Founded"    }, sub: { es: "Tulum, Mx",  en: "Tulum, Mx"   } },
     ],
   },
   menu: {
