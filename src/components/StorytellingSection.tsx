@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/lib/LanguageContext";
 import { asset } from "@/lib/asset";
 import css from "./StorytellingSection.module.css";
 
-// Same order as t.story.photos
-const PHOTOS = ["chai", "paneer-bowl", "hand-samosa"].map((n) => asset(`/Fotos Samosas/Story/${n}.webp`));
+// Same order as t.story.tales
+const PHOTOS = ["hand-samosa", "chai", "paneer-bowl"].map((n) => asset(`/Fotos Samosas/Story/${n}.webp`));
 const COUNT = PHOTOS.length;
 const EASE = [0.23, 1, 0.32, 1] as const;
 
@@ -24,55 +24,72 @@ export default function StorytellingSection() {
   const pileRef = useRef<HTMLDivElement>(null);
   const seen = useInView(pileRef, { once: true, amount: 0.4 });
   const [{ active, prev }, setPile] = useState({ active: 0, prev: 0 });
-  const [touched, setTouched] = useState(false);
-  const [turns, setTurns] = useState(0);
+  const wordsRef = useRef<HTMLDivElement>(null);
+  const reading = useInView(wordsRef, { once: true, amount: 0.35 });
 
   const show = (i: number) => setPile((s) => (i === s.active ? s : { active: i, prev: s.active }));
-  const pick = (i: number) => { setTouched(true); show(i); };
-  const next = () => pick((active + 1) % COUNT);
+  const next = () => show((active + 1) % COUNT);
 
-  // Shuffles through once by itself, then rests. Any interaction stops it.
-  useEffect(() => {
-    if (!seen || touched || still || turns >= COUNT) return;
-    const id = setTimeout(() => {
-      setPile((s) => ({ active: (s.active + 1) % COUNT, prev: s.active }));
-      setTurns((n) => n + 1);
-    }, 3200);
-    return () => clearTimeout(id);
-  }, [seen, touched, still, turns]);
-
-  const rise = (delay: number) => ({
-    initial: { opacity: 0, y: 28 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.4 },
-    transition: { duration: still ? 0 : 0.9, delay: still ? 0 : delay, ease: EASE },
-  });
+  // Stories change by themselves until someone picks one. The filling line under
+  // the active name is the timer; it waits while the text is hovered or off screen.
+  const onScreen = useInView(pileRef, { amount: 0.4 });
+  const [picked, setPicked] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const pick = (i: number) => { setPicked(true); show(i); };
+  const auto = !picked && !still;
 
   return (
     <section id="story" className={css.story}>
       <div className="absolute inset-0 pattern-cream pointer-events-none opacity-50" />
 
       <div className={css.inner}>
-        <div className={css.words}>
-          <motion.h2 {...rise(0)}>
-            {t.story.heading[lang].map((line) => <span key={line}>{line}</span>)}
-          </motion.h2>
-          <motion.p className={css.body} {...rise(0.12)}>{t.story.body[lang]}</motion.p>
-          {/* The punchline: the brand's own lettering, revealed as if written */}
-          <motion.div className={css.answer} initial="hidden" whileInView="written" viewport={{ once: true, amount: 0.4 }}>
-            <motion.img
-              src={asset("/Fotos Samosas/Branding/Empanadas-de-la-india-(rojo).png")}
-              alt="Empanadas de la India"
-              width={3092}
-              height={634}
-              variants={{ hidden: { clipPath: "inset(-20% 100% -20% 0%)" }, written: { clipPath: "inset(-20% 0% -20% 0%)" } }}
-              transition={{ duration: still ? 0 : 1.6, delay: still ? 0 : 0.7, ease: "easeInOut" }}
-            />
-          </motion.div>
-          <motion.p className={css.facts} {...rise(0.3)}>{t.story.facts[lang]}</motion.p>
-        </div>
+        <motion.div
+          ref={wordsRef}
+          className={css.words}
+          onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+          onPointerLeave={() => setHovered(false)}
+          initial={{ opacity: 0, y: 28 }}
+          animate={reading ? { opacity: 1, y: 0 } : undefined}
+          transition={{ duration: still ? 0 : 0.9, ease: EASE }}
+        >
+          {/* All stories share one grid cell, so the layout never jumps between them */}
+          <div className={css.tales}>
+            {t.story.tales.map((tale, i) => {
+              const on = i === active;
+              return (
+                <motion.div
+                  key={tale.name.es}
+                  initial={false}
+                  animate={on
+                    ? { opacity: 1, y: 0, visibility: "visible" }
+                    : { opacity: 0, y: still ? 0 : -14, transitionEnd: { visibility: "hidden", y: still ? 0 : 22 } }}
+                  transition={{ duration: still ? 0 : on ? 0.6 : 0.22, delay: on && !still ? 0.22 : 0, ease: EASE, visibility: { duration: 0 } }}
+                >
+                  <h2>{tale.heading[lang].map((line) => <span key={line}>{line}</span>)}</h2>
+                  <p className={css.body}>{tale.body[lang]}</p>
+                  {tale.close ? (
+                    <p className={css.close}>{tale.close[lang]}</p>
+                  ) : (
+                    // The brand's own lettering, revealed as if written
+                    <motion.img
+                      className={css.answer}
+                      src={asset("/Fotos Samosas/Branding/Empanadas-de-la-india-(rojo).png")}
+                      alt="Empanadas de la India"
+                      width={3092}
+                      height={634}
+                      initial={{ clipPath: "inset(-20% 100% -20% 0%)" }}
+                      animate={{ clipPath: on && reading ? "inset(-20% 0% -20% 0%)" : "inset(-20% 100% -20% 0%)" }}
+                      transition={{ duration: still || !on ? 0 : 1.5, delay: still ? 0 : on ? 0.6 : 0.25, ease: "easeInOut" }}
+                    />
+                  )}
+                </motion.div>
+              );
+            })}
+          </div>
+          <p className={css.facts}>{t.story.facts[lang]}</p>
+        </motion.div>
 
-        <div className={css.table} onPointerEnter={(e) => e.pointerType === "mouse" && setTouched(true)}>
+        <div className={css.table}>
           <div ref={pileRef} className={css.pile}>
             {PHOTOS.map((src, i) => {
               const place = (i - active + COUNT) % COUNT;
@@ -99,16 +116,16 @@ export default function StorytellingSection() {
                 >
                   <motion.div
                     className={css.print}
+                    tabIndex={-1} // the named buttons below are the keyboard controls
                     drag={place === 0 ? "x" : false}
                     dragSnapToOrigin
                     dragElastic={0.7}
                     whileDrag={{ rotate: 3, scale: 1.02 }}
-                    onDragStart={() => setTouched(true)}
-                    onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 70) next(); }}
-                    onTap={() => (place === 0 ? next() : pick(i))}
+                    onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 70) pick((active + 1) % COUNT); }}
+                    onTap={() => pick(place === 0 ? (active + 1) % COUNT : i)}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt={place === 0 ? t.story.photos[i].alt[lang] : ""} width={1254} height={1254} draggable={false} />
+                    <img src={src} alt={place === 0 ? t.story.tales[i].alt[lang] : ""} width={1254} height={1254} draggable={false} />
                   </motion.div>
                 </motion.div>
               );
@@ -116,25 +133,18 @@ export default function StorytellingSection() {
           </div>
 
           <div className={css.picker} role="group" aria-label={t.story.pick[lang]}>
-            {t.story.photos.map((photo, i) => (
-              <button key={photo.name.es} aria-pressed={i === active} onClick={() => pick(i)}>
-                {photo.name[lang]}
-                {i === active && <motion.span layoutId="story-thread" className={css.thread} transition={{ duration: still ? 0 : 0.5, ease: EASE }} />}
+            {t.story.tales.map((tale, i) => (
+              <button key={tale.name.es} aria-pressed={i === active} onClick={() => pick(i)}>
+                {tale.name[lang]}
+                {i === active && (
+                  <span
+                    className={auto ? `${css.thread} ${css.timer}` : css.thread}
+                    style={auto ? { animationPlayState: onScreen && !hovered ? "running" : "paused" } : undefined}
+                    onAnimationEnd={next}
+                  />
+                )}
               </button>
             ))}
-          </div>
-          <div className={css.line}>
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.p
-                key={`${active}-${lang}`}
-                initial={{ opacity: 0, y: still ? 0 : 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: still ? 0 : -8 }}
-                transition={{ duration: 0.22 }}
-              >
-                {t.story.photos[active].line[lang]}
-              </motion.p>
-            </AnimatePresence>
           </div>
         </div>
       </div>

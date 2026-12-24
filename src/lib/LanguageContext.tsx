@@ -13,14 +13,31 @@ const translations = {
     order:   { es: "Ordenar",  en: "Order" },
   },
   story: {
-    heading: { es: ["Mamá dice", "samosa.", "Tulum dice", "empanada."], en: ["Mom says", "samosa.", "Tulum says", "empanada."] },
-    body:    { es: "En Mom's Kitchen el comino cantaba en el aceite y siempre había un plato de más. Nos trajimos esos sabores a Tulum y los hicimos menú. Cuando nos preguntaron qué era una samosa, dimos la respuesta más corta:", en: "In Mom's Kitchen the cumin sang in the oil and there was always one extra plate. We brought those flavors to Tulum and made them a menu. When people asked what a samosa was, we gave the shortest answer:" },
-    facts:   { es: "Seis sabores, frescos cada día. En Tulum desde 2020.", en: "Six flavors, fresh every day. In Tulum since 2020." },
-    pick:    { es: "Elige una foto", en: "Choose a photo" },
-    photos: [
-      { name: { es: "El chai",   en: "The chai" },   line: { es: "Caliente o frío. Tú mandas.",            en: "Hot or iced. You rule." },                 alt: { es: "Chai caliente en vaso Samosa King",  en: "Hot chai in a Samosa King cup" } },
-      { name: { es: "El bowl",   en: "The bowl" },   line: { es: "Arroz, paneer y cebolla crujiente.",     en: "Rice, paneer and crispy onion." },         alt: { es: "Bowl de arroz con paneer especiado", en: "Rice bowl with spiced paneer" } },
-      { name: { es: "La samosa", en: "The samosa" }, line: { es: "Doblada a mano. Se come igual.",         en: "Folded by hand. Eaten the same way." },    alt: { es: "Una mano presentando una samosa",    en: "A hand presenting a samosa" } },
+    facts: { es: "Seis sabores, frescos cada día. En Tulum desde 2020.", en: "Six flavors, fresh every day. In Tulum since 2020." },
+    pick:  { es: "Elige una historia", en: "Choose a story" },
+    // `close` is the last line. The samosa has none: it ends on the brand lettering.
+    tales: [
+      {
+        name:    { es: "La samosa", en: "The samosa" },
+        alt:     { es: "Una mano presentando una samosa", en: "A hand presenting a samosa" },
+        heading: { es: ["Mamá dice", "samosa.", "Tulum dice", "empanada."], en: ["Mom says", "samosa.", "Tulum says", "empanada."] },
+        body:    { es: "En Mom's Kitchen el comino cantaba en el aceite y siempre había un plato de más. Nos trajimos esos sabores a Tulum y los hicimos menú. Cuando nos preguntaron qué era una samosa, dimos la respuesta más corta:", en: "In Mom's Kitchen the cumin sang in the oil and there was always one extra plate. We brought those flavors to Tulum and made them a menu. When people asked what a samosa was, we gave the shortest answer:" },
+        close:   null,
+      },
+      {
+        name:    { es: "El chai", en: "The chai" },
+        alt:     { es: "Chai caliente en vaso Samosa King", en: "Hot chai in a Samosa King cup" },
+        heading: { es: ["Primero", "el chai.", "Luego", "hablamos."], en: ["First,", "the chai.", "Then", "we talk."] },
+        body:    { es: "En Mom's Kitchen nadie daba una noticia sin una taza en la mano. Hervía el té con leche y especias, y la cocina se iba llenando de gente. En Tulum hace calor, así que también lo servimos frío. La plática no ha cambiado.", en: "In Mom's Kitchen nobody shared news without a cup in hand. The tea simmered with milk and spices, and the kitchen slowly filled with people. Tulum runs hot, so we pour it iced too. The talk hasn't changed." },
+        close:   { es: "Caliente o frío. Tú mandas.", en: "Hot or iced. You rule." },
+      },
+      {
+        name:    { es: "Los bowls", en: "The bowls" },
+        alt:     { es: "Bowl de arroz con paneer especiado", en: "Rice bowl with spiced paneer" },
+        heading: { es: ["Faltó masa.", "Sobró", "sabor."], en: ["Out of dough.", "Not out of", "flavor."] },
+        body:    { es: "Una tarde en Mom's Kitchen se acabó la masa y quedaba relleno. Mamá ni parpadeó: arroz blanco, el guiso encima y cebolla dorada, para que nadie extrañara el crujido. Ese remedio nos gustó tanto que se vino con nosotros a Tulum.", en: "One afternoon in Mom's Kitchen the dough ran out and there was filling to spare. Mom didn't blink: white rice, the filling on top, and golden onions so nobody would miss the crunch. We liked that fix so much, it came with us to Tulum." },
+        close:   { es: "Arroz, paneer y cebolla crujiente.", en: "Rice, paneer and crispy onion." },
+      },
     ],
   },
   menu: {
