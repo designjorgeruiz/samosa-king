@@ -5,12 +5,20 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useLanguage } from "@/lib/LanguageContext";
 import { asset } from "@/lib/asset";
 
+// One photo per story step, in the same order as t.story.steps.
+const STEP_PHOTOS = [
+  { src: asset("/Fotos Samosas/Story/chai.webp"),        alt: { es: "Chai caliente en vaso Samosa King",   en: "Hot chai in a Samosa King cup" } },
+  { src: asset("/Fotos Samosas/Story/paneer-bowl.webp"), alt: { es: "Bowl de arroz con paneer especiado",  en: "Rice bowl with spiced paneer" } },
+  { src: asset("/Fotos Samosas/Story/hand-samosa.webp"), alt: { es: "Una mano presentando una samosa",     en: "A hand presenting a samosa" } },
+];
+
 function ScrollStep({ step, index }: { step: { num: string; heading: { es: string; en: string }; body: { es: string; en: string } }; index: number }) {
   const { lang } = useLanguage();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "start 0.2"] });
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
+  const photo = STEP_PHOTOS[index];
   const accent = index === 1 ? "#8B1E24" : "#F0B06D";
 
   return (
@@ -18,11 +26,16 @@ function ScrollStep({ step, index }: { step: { num: string; heading: { es: strin
       ref={ref} style={{ opacity, y }}
       className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center py-24"
     >
-      <div className={index % 2 === 1 ? "md:order-2" : ""}>
-        <div style={{ fontSize: "clamp(100px, 18vw, 180px)", fontFamily: "var(--font-playfair)", fontWeight: 900, color: "rgba(139,30,36,0.08)", lineHeight: 1, letterSpacing: "-0.04em", userSelect: "none" }}>
-          {step.num}
+      <figure className={`relative w-full max-w-[480px] mx-auto ${index % 2 === 1 ? "md:order-2" : ""}`}>
+        <div style={{ overflow: "hidden", borderRadius: 22, background: "#3D0B0E", border: "1px solid rgba(240,176,109,0.45)", boxShadow: "0 24px 60px rgba(61,11,14,0.28)" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={photo.src} alt={photo.alt[lang]} width={1254} height={1254} loading="lazy" className="block w-full aspect-square object-cover" />
         </div>
-      </div>
+        <figcaption aria-hidden="true" className="font-display font-black"
+          style={{ position: "absolute", top: 18, left: 22, fontSize: "clamp(28px, 4vw, 44px)", color: "rgba(240,176,109,0.85)", lineHeight: 1, userSelect: "none" }}>
+          {step.num}
+        </figcaption>
+      </figure>
       <div className={index % 2 === 1 ? "md:order-1" : ""}>
         <div style={{ width: 32, height: 2, background: accent, marginBottom: 24, borderRadius: 2 }} />
         <h3 className="font-fascinate mb-6"
