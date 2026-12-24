@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/lib/LenisProvider";
+import { asset } from "@/lib/asset";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -23,8 +24,8 @@ export const metadata: Metadata = {
     "Premium Indian samosas crafted with royal spices. Experience the Kingdom of Samosas — where tradition meets modern street food culture.",
   keywords: ["samosa", "indian food", "empanadas", "street food", "samosa king"],
   icons: {
-    icon: "/Fotos Samosas/Branding/favicon-square.png",
-    apple: "/Fotos Samosas/Branding/favicon-square.png",
+    icon: asset("/Fotos Samosas/Branding/favicon-square.png"),
+    apple: asset("/Fotos Samosas/Branding/favicon-square.png"),
   },
 };
 

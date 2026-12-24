@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: "Merchis";
-  src: url("/fonts/pc-merchis-demo.regular.otf") format("opentype");
+  src: url("../../public/fonts/pc-merchis-demo.regular.otf") format("opentype");
   font-weight: normal;
   font-style: normal;
   font-display: swap;

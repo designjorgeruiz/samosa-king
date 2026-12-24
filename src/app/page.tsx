@@ -4,6 +4,7 @@ import MenuSection from "@/components/MenuSection";
 import StorytellingSection from "@/components/StorytellingSection";
 import LunchboxSection from "@/components/LunchboxSection";
 import ChutneySection from "@/components/ChutneySection";
+import EventGallerySection from "@/components/EventGallerySection";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import { LanguageProvider } from "@/lib/LanguageContext";
@@ -18,6 +19,7 @@ export default function Home() {
         <MenuSection />
         <LunchboxSection />
         <ChutneySection />
+        <EventGallerySection />
       </main>
       <Footer />
       <BackToTop />

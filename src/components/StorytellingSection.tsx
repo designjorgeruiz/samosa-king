@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useLanguage } from "@/lib/LanguageContext";
+import { asset } from "@/lib/asset";
 
 function ScrollStep({ step, index }: { step: { num: string; heading: { es: string; en: string }; body: { es: string; en: string } }; index: number }) {
   const { lang } = useLanguage();
@@ -50,7 +51,7 @@ export default function StorytellingSection() {
       {/* Badge watermark */}
       <motion.div style={{ y: badgeY, opacity: badgeOpacity, position: "absolute", right: "-6%", top: "10%", pointerEvents: "none", zIndex: 0 }} className="hidden xl:block">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/Fotos Samosas/Branding/Badge-Samosa-King.png" alt="" width={420} height={420} style={{ mixBlendMode: "multiply", opacity: 0.06 }} />
+        <img src={asset("/Fotos Samosas/Branding/Badge-Samosa-King.png")} alt="" width={420} height={420} style={{ mixBlendMode: "multiply", opacity: 0.06 }} />
       </motion.div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-6">
@@ -88,7 +89,7 @@ export default function StorytellingSection() {
           style={{ borderTop: "1px solid rgba(240,176,109,0.3)" }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/Fotos Samosas/Branding/Empanadas-de-la-india-(rojo).png" alt="Empanadas de la India"
+          <img src={asset("/Fotos Samosas/Branding/Empanadas-de-la-india-(rojo).png")} alt="Empanadas de la India"
             style={{ height: "clamp(18px, 2.5vw, 30px)", width: "auto", mixBlendMode: "multiply", opacity: 0.5, display: "block", margin: "0 auto 32px" }} />
           <blockquote className="font-display italic"
             style={{ fontSize: "clamp(20px, 3.5vw, 36px)", color: "rgba(61,11,14,0.6)", lineHeight: 1.5, maxWidth: 680, margin: "0 auto" }}>

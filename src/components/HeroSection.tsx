@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
@@ -26,7 +27,7 @@ function LogoBadge() {
         height: canvas.height,
       };
     };
-    image.src = "/Fotos%20Samosas/Branding/Badge-Samosa-King-tight.png";
+    image.src = asset("/Fotos%20Samosas/Branding/Badge-Samosa-King-tight.png");
   }, []);
 
   const isPointerOnBadge = (
@@ -84,7 +85,7 @@ function LogoBadge() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/Fotos Samosas/Branding/Badge-Samosa-King-tight.png"
+              src={asset("/Fotos Samosas/Branding/Badge-Samosa-King-tight.png")}
               alt="Samosa King"
               style={{ width: "100%", height: "100%", display: "block", mixBlendMode: "multiply", objectFit: "contain" }}
             />
@@ -98,7 +99,7 @@ function LogoBadge() {
           }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/Fotos Samosas/Branding/Badge-solo-tight.png"
+              src={asset("/Fotos Samosas/Branding/Badge-solo-tight.png")}
               alt=""
               style={{
                 width: "100%",
@@ -148,7 +149,7 @@ function CornerOrnament({ position }: { position: "tl" | "tr" | "bl" | "br" }) {
       className="hidden md:block"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/Fotos Samosas/Branding/Elemento-esquinas.png" alt="" width={120} height={120}
+      <img src={asset("/Fotos Samosas/Branding/Elemento-esquinas.png")} alt="" width={120} height={120}
         style={{ transform: `rotate(${rotate}deg)`, mixBlendMode: "multiply", display: "block" }} />
     </motion.div>
   );

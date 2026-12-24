@@ -1,5 +1,7 @@
 "use client";
 
+import { asset } from "@/lib/asset";
+
 const NAV_LINKS = [
   { label: "Menú", href: "#menu" },
   { label: "Nuestra historia", href: "#story" },
@@ -27,7 +29,7 @@ export default function Footer() {
           <div className="flex items-center gap-5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/Fotos Samosas/Branding/Badge-Samosa-King.png"
+              src={asset("/Fotos Samosas/Branding/Badge-Samosa-King.png")}
               alt="Samosa King"
               style={{
                 width: 96,

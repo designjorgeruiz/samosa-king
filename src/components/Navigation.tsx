@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -51,7 +52,7 @@ export default function Navigation() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/Fotos Samosas/Branding/logo-shape-amarillo.png"
+                  src={asset("/Fotos Samosas/Branding/logo-shape-amarillo.png")}
                   alt="Samosa King"
                   style={{ height: 46, width: "auto", display: "block" }}
                 />

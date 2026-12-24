@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -66,7 +67,7 @@ function SamosaCard({ samosa, index }: { samosa: typeof SAMOSAS[0]; index: numbe
   const [open, setOpen] = useState(false);
   const { lang, t } = useLanguage();
   const item = t.menu.items[index];
-  const hoverImg = `/Fotos Samosas/Samosa-${(index % 3) + 1}.png`;
+  const hoverImg = asset(`/Fotos Samosas/Samosa-${(index % 3) + 1}.png`);
 
   return (
     <motion.div
@@ -101,7 +102,7 @@ function SamosaCard({ samosa, index }: { samosa: typeof SAMOSAS[0]; index: numbe
           {/* Base — Samosa 0, siempre visible */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/Fotos Samosas/Samosa 0.png"
+            src={asset("/Fotos Samosas/Samosa 0.png")}
             alt="Samosa"
             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }}
           />
@@ -222,7 +223,7 @@ export default function MenuSection() {
         >
           <div style={{ flex: 1, height: "1px", background: "linear-gradient(to right, transparent, #8B1E24)" }} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/Fotos Samosas/Branding/logo-shape-rojo.png" alt="" width={64} height={64} style={{ mixBlendMode: "multiply", display: "block" }} />
+          <img src={asset("/Fotos Samosas/Branding/logo-shape-rojo.png")} alt="" width={64} height={64} style={{ mixBlendMode: "multiply", display: "block" }} />
           <div style={{ flex: 1, height: "1px", background: "linear-gradient(to left, transparent, #8B1E24)" }} />
         </motion.div>
 
