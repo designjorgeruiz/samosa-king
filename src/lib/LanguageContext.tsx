@@ -13,32 +13,14 @@ const translations = {
     order:   { es: "Ordenar",  en: "Order" },
   },
   story: {
-    label:   { es: "Nuestra historia",    en: "Our story" },
-    heading: { es: "Hecho con\nel alma.", en: "Made with\nthe soul." },
-    accentWord: { es: "el alma.",         en: "the soul." },
-    quote:   { es: '"Una samosa no es solo comida. Es memoria, calidez y el amor de quienes la hicieron — doblado en cada esquina."', en: '"A samosa is not just food. It is memory, warmth and the love of those who made it — folded in every corner."' },
-    quoteAuthor: { es: "— Samosa King, Est. 2020", en: "— Samosa King, Est. 2020" },
-    steps: [
-      {
-        num: "01",
-        heading: { es: "Nacido en la India,\nhecho en México.", en: "Born in India,\nmade in Mexico." },
-        body: { es: "Cada samosa comienza con una receta transmitida de generación en generación — especias seleccionadas a mano, masa amasada cada mañana, y el cariño que solo una cocina familiar puede dar.", en: "Every samosa starts with a recipe passed down through generations — hand-selected spices, dough kneaded every morning, and the care that only a family kitchen can provide." },
-      },
-      {
-        num: "02",
-        heading: { es: "Las especias\nlo son todo.", en: "The spices\nare everything." },
-        body: { es: "Nuestro blend de garam masala se muele fresco cada día. Comino, cilantro, jengibre, cúrcuma — cada especia elegida con intención, nunca por accidente.", en: "Our garam masala blend is freshly ground every day. Cumin, coriander, ginger, turmeric — each spice chosen with intention, never by accident." },
-      },
-      {
-        num: "03",
-        heading: { es: "Doblada a mano.\nCada vez.", en: "Folded by hand.\nEvery time." },
-        body: { es: "No hay máquinas. Cada samosa es doblada a mano por nuestro equipo siguiendo la técnica tradicional — la misma forma triangular perfecta desde hace siglos.", en: "No machines. Every samosa is hand-folded by our team following the traditional technique — the same perfect triangular shape for centuries." },
-      },
-    ],
-    stats: [
-      { n: "6",    label: { es: "Sabores",       en: "Flavors"    }, sub: { es: "Cada uno único",   en: "Each one unique"   } },
-      { n: "100%", label: { es: "Fresco diario",  en: "Fresh daily" }, sub: { es: "Sin congelados",   en: "Never frozen"      } },
-      { n: "2020", label: { es: "Fundación",      en: "Founded"    }, sub: { es: "Tulum, Mx",  en: "Tulum, Mx"   } },
+    heading: { es: ["Mamá dice", "samosa.", "Tulum dice", "empanada."], en: ["Mom says", "samosa.", "Tulum says", "empanada."] },
+    body:    { es: "En Mom's Kitchen el comino cantaba en el aceite y siempre había un plato de más. Nos trajimos esos sabores a Tulum y los hicimos menú. Cuando nos preguntaron qué era una samosa, dimos la respuesta más corta:", en: "In Mom's Kitchen the cumin sang in the oil and there was always one extra plate. We brought those flavors to Tulum and made them a menu. When people asked what a samosa was, we gave the shortest answer:" },
+    facts:   { es: "Seis sabores, frescos cada día. En Tulum desde 2020.", en: "Six flavors, fresh every day. In Tulum since 2020." },
+    pick:    { es: "Elige una foto", en: "Choose a photo" },
+    photos: [
+      { name: { es: "El chai",   en: "The chai" },   line: { es: "Caliente o frío. Tú mandas.",            en: "Hot or iced. You rule." },                 alt: { es: "Chai caliente en vaso Samosa King",  en: "Hot chai in a Samosa King cup" } },
+      { name: { es: "El bowl",   en: "The bowl" },   line: { es: "Arroz, paneer y cebolla crujiente.",     en: "Rice, paneer and crispy onion." },         alt: { es: "Bowl de arroz con paneer especiado", en: "Rice bowl with spiced paneer" } },
+      { name: { es: "La samosa", en: "The samosa" }, line: { es: "Doblada a mano. Se come igual.",         en: "Folded by hand. Eaten the same way." },    alt: { es: "Una mano presentando una samosa",    en: "A hand presenting a samosa" } },
     ],
   },
   menu: {

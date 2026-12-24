@@ -137,7 +137,7 @@
 .home { left: 13vw; top: 27%; }
 .tulum { right: 13vw; top: 32%; text-align: right; }
 .tulum p { margin-left: auto; }
-.grind { left: 0; right: 0; top: 34%; text-align: center; }
+.grind { left: 0; right: 0; top: 24%; text-align: center; }
 .grind p, .open p { margin-left: auto; margin-right: auto; }
 .open { left: 0; right: 0; bottom: 5%; text-align: center; }
 .open h2 { font-size: clamp(42px, 6vw, 92px); }
